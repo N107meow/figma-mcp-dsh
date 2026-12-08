@@ -1,6 +1,6 @@
 {
   "name": "figma-mcp-dsh",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read-only Figma design-source tools for DeepSeek Harness: inspect file structure, colors, typography and export images as native tools.",
   "license": "MIT",
   "type": "module",
