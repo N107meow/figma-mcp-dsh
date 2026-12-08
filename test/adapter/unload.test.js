@@ -74,10 +74,10 @@ function createFakeContext() {
     },
     credentials: { resolve: async () => ({ value: undefined }) },
     get: () => undefined,
-    // This fake models a headless composition: it has no command service, so
-    // the optional `ctx.inject(['commands'], …)` never fires — exactly as the
-    // real inject waits for a service that is not present. The effect count
-    // asserted below therefore stays about the tools and the activation marker.
+    // This fake models a composition without a skill service, so the optional
+    // `ctx.inject(['skills'], …)` never fires — exactly as the real inject waits
+    // for a service that is not present. The effect count asserted below
+    // therefore stays about the tools and the activation marker.
     inject() {},
   }
 

@@ -36,8 +36,14 @@ import { runSuite } from './run-tests.mjs'
  *
  * Raise it when tests are added. Lowering it is a decision worth explaining in
  * the commit message: it means coverage that used to run no longer does.
+ *
+ * 214 → 207 when the slash command became a skill: 12 command tests were
+ * deleted with the implementation they covered, and 5 skill tests replaced
+ * them. This is a replacement, not a coverage cut; the skill tests assert the
+ * registration, the invocation flags, the optional injection, the content's
+ * load-bearing facts, and unload.
  */
-const MIN_PASS = 214
+const MIN_PASS = 207
 
 /**
  * Tests skipped when no live fixtures are configured.

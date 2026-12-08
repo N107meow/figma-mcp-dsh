@@ -145,13 +145,13 @@ dsh plugin --profile <name> update figma-mcp-dsh
 
 顺序反了会出现“装了但没挂载”的短暂状态。
 
-**版本门槛**：`0.3.0` 需要 DSH `>= 0.2.0-rc.2`；DSH 0.1.x 用户请留在 `figma-mcp-dsh@0.1.3`。
+**版本门槛**：`0.4.0` 需要 DSH `>= 0.2.0-rc.2`；DSH 0.1.x 用户请留在 `figma-mcp-dsh@0.1.3`。
 
 **两个版本都能从 GitHub 装**（各自对应的 tag）：
 
 ```bash
 # 新版（bundle，自动挂载）
-dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.3.0
+dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.4.0
 
 # 旧版（0.1.x 用户；普通插件，装完按 §4 手动补 patch 行）
 dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
@@ -161,22 +161,29 @@ dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
 
 **令牌是全局的**：`~/.dsh/.credentials.yaml` 由两个 edition 共享，只需要配一次；只有使用自定义 `DSH_HOME` 时才需要各配一份。
 
-## 斜杠命令
+## 技能：/figma-mcp-dsh
 
-在带交互命令的 DSH（桌面 App / `dsh web`）里，插件还会注册：
+在带技能目录的 DSH（桌面 App / `dsh web`）里，输入 `/` 选择 `figma-mcp-dsh`，或直接在消息里写：
 
 ```text
-/figma-mcp-dsh [op] <figma-link> [json-args]
+/figma-mcp-dsh 帮我看这个页面的布局和间距问题：https://www.figma.com/design/<key>/<name>
 ```
 
-| 输入 | 结果 |
-|---|---|
-| `/figma-mcp-dsh` | 显示用法和可用能力 |
-| `/figma-mcp-dsh capabilities` | 列出能力 |
-| `/figma-mcp-dsh <figma-link>` | 等同于 `file_meta` |
-| `/figma-mcp-dsh file_nodes <link> {"depth":1}` | 传参数执行 |
+`/figma-mcp-dsh` 是一个**技能入口**，不是直接执行命令：它把 Figma 技能说明注入当前步骤，模型随后调用 `figma_capabilities` / `figma_call` 读取设计并回答你的问题。后面的自然语言和链接都会保留。
 
-命令直接在界面里返回文本，不创建模型消息。`image_render` 的图片不会显示在命令结果里；需要看图时用模型工具 `figma_call`。没有交互命令服务的 profile（headless/ACP）不会注册这个命令，但两个工具仍然可用。
+示例：
+
+```text
+/figma-mcp-dsh 帮我总结这个页面的组件和样式：<figma-link>
+/figma-mcp-dsh 这个 frame 的布局为什么在移动端会溢出？<figma-link>
+/figma-mcp-dsh 这个页面的字体层级和颜色是否一致？<figma-link>
+```
+
+- 可以自然语言提问，不需要记 `op` 或 JSON 参数。
+- `/figma-mcp-dsh` 后面要有一个**空格**再接文字；中文标点紧贴 token 不会被识别。
+- 模型也可以在你没有写 `/figma-mcp-dsh` 时，根据 Figma 链接主动加载这个技能。
+- 需要看画板时，技能会指导模型用 `image_render`，图片会显示在回复里。
+- 只读；Figma Variables 不支持。
 
 ## 使用示例
 
