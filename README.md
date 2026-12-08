@@ -145,13 +145,13 @@ dsh plugin --profile <name> update figma-mcp-dsh
 
 顺序反了会出现“装了但没挂载”的短暂状态。
 
-**版本门槛**：`0.2.0` 需要 DSH `>= 0.2.0-rc.2`；DSH 0.1.x 用户请留在 `figma-mcp-dsh@0.1.3`。
+**版本门槛**：`0.3.0` 需要 DSH `>= 0.2.0-rc.2`；DSH 0.1.x 用户请留在 `figma-mcp-dsh@0.1.3`。
 
 **两个版本都能从 GitHub 装**（各自对应的 tag）：
 
 ```bash
 # 新版（bundle，自动挂载）
-dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.2.0
+dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.3.0
 
 # 旧版（0.1.x 用户；普通插件，装完按 §4 手动补 patch 行）
 dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
@@ -160,6 +160,23 @@ dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
 > **插件与 DSH 版本必须匹配。** DSH 会校验插件的 `peerDependencies`，不匹配时**安装会被直接拒绝**（`installation rejected: … is incompatible with dsh …`）。看到这条提示说明版本选错了——选对版本即可，不要用 `dsh plugin allow-version` 绕过：那是给“已知不兼容但接受风险”用的。
 
 **令牌是全局的**：`~/.dsh/.credentials.yaml` 由两个 edition 共享，只需要配一次；只有使用自定义 `DSH_HOME` 时才需要各配一份。
+
+## 斜杠命令
+
+在带交互命令的 DSH（桌面 App / `dsh web`）里，插件还会注册：
+
+```text
+/figma-mcp-dsh [op] <figma-link> [json-args]
+```
+
+| 输入 | 结果 |
+|---|---|
+| `/figma-mcp-dsh` | 显示用法和可用能力 |
+| `/figma-mcp-dsh capabilities` | 列出能力 |
+| `/figma-mcp-dsh <figma-link>` | 等同于 `file_meta` |
+| `/figma-mcp-dsh file_nodes <link> {"depth":1}` | 传参数执行 |
+
+命令直接在界面里返回文本，不创建模型消息。`image_render` 的图片不会显示在命令结果里；需要看图时用模型工具 `figma_call`。没有交互命令服务的 profile（headless/ACP）不会注册这个命令，但两个工具仍然可用。
 
 ## 使用示例
 
