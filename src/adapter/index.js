@@ -11,8 +11,8 @@
 
 import { createTokenSource, isCredentialRefName } from '../core/auth.js'
 import { createProvider } from '../core/provider.js'
-import { registerFigmaCommand } from './command.js'
 import { Config } from './config.js'
+import { registerFigmaSkill } from './skill.js'
 import { createSpoolSink } from './spool-fs.js'
 import { registerFigmaTools } from './tools.js'
 
@@ -99,9 +99,11 @@ export function apply(ctx, config) {
 
   registerFigmaTools(ctx, { provider })
 
-  // A second entrance for a human who already has a link. Optional: profiles
-  // without a command surface simply never register it.
-  registerFigmaCommand(ctx, { provider })
+  // A human-facing entry that injects instructions instead of executing a
+  // handler, so the natural-language request that follows `/figma-mcp-dsh`
+  // still reaches the model. Optional: profiles without a skill service simply
+  // never register it.
+  registerFigmaSkill(ctx)
 
   ctx.effect(() => {
     console.log(`[figma-mcp-dsh] active — registered ${confirmRegistered(ctx).join(', ')}`)

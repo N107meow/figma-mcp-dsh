@@ -145,13 +145,13 @@ dsh plugin --profile <name> update figma-mcp-dsh
 
 Doing it the other way round leaves a short window where the plugin is installed but not mounted.
 
-**Version gate**: `0.3.0` requires DSH `>= 0.2.0-rc.2`; on DSH 0.1.x stay on `figma-mcp-dsh@0.1.3`.
+**Version gate**: `0.4.0` requires DSH `>= 0.2.0-rc.2`; on DSH 0.1.x stay on `figma-mcp-dsh@0.1.3`.
 
 **Both versions can be installed from GitHub** (each has its own tag):
 
 ```bash
 # Current version (bundle, mounts itself)
-dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.3.0
+dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.4.0
 
 # Legacy version (DSH 0.1.x; plain plugin, add the §4 row by hand)
 dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
@@ -161,22 +161,29 @@ dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
 
 **The token is global**: `~/.dsh/.credentials.yaml` is shared by both editions, so it only needs configuring once (a custom `DSH_HOME` needs its own copy).
 
-## Slash command
+## Skill: /figma-mcp-dsh
 
-Interactive DSH surfaces (desktop app / `dsh web`) also register:
+In an interactive DSH surface (desktop app / `dsh web`), type `/` and pick `figma-mcp-dsh`, or start a message with:
 
 ```text
-/figma-mcp-dsh [op] <figma-link> [json-args]
+/figma-mcp-dsh Explain the layout and spacing problems on this page: https://www.figma.com/design/<key>/<name>
 ```
 
-| Input | Result |
-|---|---|
-| `/figma-mcp-dsh` | Show usage and available capabilities |
-| `/figma-mcp-dsh capabilities` | List capabilities |
-| `/figma-mcp-dsh <figma-link>` | Shortcut for `file_meta` |
-| `/figma-mcp-dsh file_nodes <link> {"depth":1}` | Run with capability args |
+`/figma-mcp-dsh` is a **skill entry**, not a direct-execution command: it injects the Figma instructions into the current step, then the model calls `figma_capabilities` / `figma_call` to read the design and answer. The natural-language request and link after the token are preserved.
 
-The command renders text directly in the UI and does not create a model message. `image_render` images are omitted from command results; use the `figma_call` tool to view them. Profiles without an interactive command surface (headless/ACP) do not register the command; both tools remain available.
+Examples:
+
+```text
+/figma-mcp-dsh Summarize the components and styles on this page: <figma-link>
+/figma-mcp-dsh Why does this frame overflow on mobile? <figma-link>
+/figma-mcp-dsh Is the type scale and palette consistent? <figma-link>
+```
+
+- Ask in natural language; no `op` or JSON arguments to remember.
+- Put a **space** after `/figma-mcp-dsh`; a Chinese punctuation mark directly after the token is not a boundary and will not be recognized.
+- The model may also load this skill automatically when you paste a Figma link without `/figma-mcp-dsh`.
+- For visual questions the skill tells the model to use `image_render`; images appear in the reply.
+- Read-only; Figma Variables are not supported.
 
 ## Usage examples
 
