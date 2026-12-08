@@ -86,6 +86,16 @@ test('the registration carries the name, routing text, and full content', () => 
   assert.equal(state.definition.content, SKILL_CONTENT)
 })
 
+test('the registration declares the runtime source the loader requires', () => {
+  const { ctx, state } = fakeSkillHost()
+  registerQuietly(ctx)
+
+  // The registry's register() path does not validate `source`, but loading the
+  // skill later does; omitting it makes /figma-mcp-dsh fail at invocation time
+  // with `loaded skill "figma-mcp-dsh" source must be a string`.
+  assert.equal(state.definition.source, 'runtime')
+})
+
 test('both invocation paths are enabled explicitly', () => {
   const { ctx, state } = fakeSkillHost()
   registerQuietly(ctx)

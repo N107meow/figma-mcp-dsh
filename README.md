@@ -145,13 +145,13 @@ dsh plugin --profile <name> update figma-mcp-dsh
 
 顺序反了会出现“装了但没挂载”的短暂状态。
 
-**版本门槛**：`0.4.0` 需要 DSH `>= 0.2.0-rc.2`；DSH 0.1.x 用户请留在 `figma-mcp-dsh@0.1.3`。
+**版本门槛**：`0.4.1` 需要 DSH `>= 0.2.0-rc.2`；DSH 0.1.x 用户请留在 `figma-mcp-dsh@0.1.3`。
 
 **两个版本都能从 GitHub 装**（各自对应的 tag）：
 
 ```bash
 # 新版（bundle，自动挂载）
-dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.4.0
+dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.4.1
 
 # 旧版（0.1.x 用户；普通插件，装完按 §4 手动补 patch 行）
 dsh plugin --profile web add github:N107meow/figma-mcp-dsh#v0.1.3
