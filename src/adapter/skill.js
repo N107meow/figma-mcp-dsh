@@ -90,6 +90,10 @@ export function registerFigmaSkill(ctx) {
           description: SKILL_DESCRIPTION,
           whenToUse: SKILL_WHEN_TO_USE,
           content: SKILL_CONTENT,
+          // Runtime registrations must carry a source; `skills.register()`
+          // does not validate it, but the loader rejects a definition without
+          // one when the skill is actually invoked.
+          source: 'runtime',
           invocation: { modelInvocable: true, userInvocable: true },
         })
         console.log(`[figma-mcp-dsh] skill registered — /${SKILL_NAME}`)

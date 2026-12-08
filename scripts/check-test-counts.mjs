@@ -43,7 +43,7 @@ import { runSuite } from './run-tests.mjs'
  * registration, the invocation flags, the optional injection, the content's
  * load-bearing facts, and unload.
  */
-const MIN_PASS = 207
+const MIN_PASS = 208
 
 /**
  * Tests skipped when no live fixtures are configured.
