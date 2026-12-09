@@ -126,6 +126,8 @@ refs:
 
 ![填写名称、有效期，并勾选只读 scope](https://cdn.jsdelivr.net/gh/N107meow/figma-mcp-dsh@8ca5f60632bb3e2cd9f664809023ec81041f5dc7/docs/images/token-3-token-form.png)
 
+**④ 把得到的Figma 令牌复制粘贴交给使用的AI帮我们配置
+
 > 截图是中文界面，括号里是英文界面下的对应字样。完整版（scope 逐条说明、轮换与失效排查）见 [Figma 令牌配置指南](./docs/TOKEN_SETUP.md)。
 
 ### 6. 升级与从 0.1.x 迁移
