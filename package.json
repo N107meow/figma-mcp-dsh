@@ -1,6 +1,6 @@
 {
   "name": "figma-mcp-dsh",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Read-only Figma design-source tools for DeepSeek Harness: inspect file structure, colors, typography and export images as native tools.",
   "license": "MIT",
   "type": "module",
@@ -38,7 +38,7 @@
   "//peerDependencies": "The host supplies these at runtime and judges the dsh-* ranges. For `link:` development and the offline test suite this repository also needs matching copies; see CONTRIBUTING.md §1.",
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.2 <5.0.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.3.1-0",
     "@deepseek-ai/schemastery": ">=3.18.2 <4.0.0-0"
   },
   "devDependencies": {
