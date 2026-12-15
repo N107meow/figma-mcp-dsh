@@ -72,6 +72,8 @@ jobs:
           - '0.2.1-rc.3'
           # npm `next`, to catch a patch regression before it ships.
           - '0.2.1-rc.4'
+          # The 0.3 line: current DSH / desktop app.
+          - '0.3.0-rc.2'
     steps:
       - uses: actions/checkout@v4
 
@@ -91,7 +93,7 @@ jobs:
       - name: Out-of-range versions are refused
         if: matrix.dsh == '0.2.0-rc.2'
         run: |
-          for version in 0.1.5-rc.2 0.3.0-rc.1; do
+          for version in 0.1.5-rc.2 0.3.1-rc.1; do
             if npm run check:deps -- --runtime "$version"; then
               echo "::error::dsh $version was accepted — the peer range boundary is wrong"
               exit 1
